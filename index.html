@@ -3,200 +3,389 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The LinkedIn Posting Docket</title>
-<meta name="description" content="A practical guide to posting on LinkedIn: post anatomy, cadence, content pillars, how distribution works and which metrics matter.">
+<title>LinkedIn Starter Knowledge Base</title>
+<meta name="description" content="A friendly knowledge base for anyone starting to post on LinkedIn today: setup, writing, topics, how the feed works and metrics.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📘</text></svg>">
 <style>
-  :root{--bg:#f7f6f2;--card:#fff;--ink:#1c1c1c;--muted:#5d5d5d;--line:#e4e1d8;--accent:#0a66c2;--accent-soft:#e8f1fb;--good:#1d7a46;--bad:#b3261e}
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:17px}
-  header.hero{padding:72px 24px 48px;text-align:center;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fff, var(--bg))}
-  .hero h1{font-size:clamp(2rem,5vw,3.2rem);margin:0 0 12px;letter-spacing:-.02em}
-  .hero p{max-width:640px;margin:0 auto;color:var(--muted);font-size:1.1rem}
-  nav.toc{position:sticky;top:0;z-index:10;background:rgba(247,246,242,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap;padding:10px 16px}
-  nav.toc a{display:inline-block;margin-right:16px;color:var(--muted);text-decoration:none;font-size:.9rem;font-weight:500}
-  nav.toc a:hover{color:var(--accent)}
-  main{max-width:860px;margin:0 auto;padding:24px 20px 96px}
-  section{padding-top:48px;scroll-margin-top:56px}
-  h2{font-size:1.75rem;letter-spacing:-.01em;margin:0 0 8px}
-  h2 .num{color:var(--accent);font-variant-numeric:tabular-nums;margin-right:8px}
-  h3{font-size:1.15rem;margin:28px 0 8px}
-  .lede{color:var(--muted);margin-top:0}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:16px 0}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-  .grid .card{margin:0}
-  .card h4{margin:0 0 6px;font-size:1rem}
-  .card p{margin:0;color:var(--muted);font-size:.95rem}
-  .callout{background:var(--accent-soft);border-left:4px solid var(--accent);padding:14px 18px;border-radius:8px;margin:18px 0}
-  .warn{background:#fdf1ef;border-left-color:var(--bad)}
-  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:.95rem;margin:16px 0}
-  th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
-  th{background:#f1efe8;font-weight:600}
-  tr:last-child td{border-bottom:none}
-  .tablewrap{overflow-x:auto}
-  details.post{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:12px 0;overflow:hidden}
-  details.post summary{cursor:pointer;padding:14px 18px;font-weight:600;list-style:none}
-  details.post summary::before{content:"＋ ";color:var(--accent)}
-  details.post[open] summary::before{content:"− "}
-  .postbody{white-space:pre-line;padding:4px 22px 18px;font-size:.97rem;border-top:1px dashed var(--line)}
-  .why{display:block;margin-top:12px;padding:10px 12px;background:#f6f5f0;border-radius:8px;color:var(--muted);font-size:.88rem;white-space:normal}
-  .pillar{border-top:4px solid var(--accent)}
-  .tag{display:inline-block;font-size:.75rem;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--accent-soft);color:var(--accent);margin-right:6px}
-  .dos li::marker{content:"✓  ";color:var(--good)}
-  .donts li::marker{content:"✕  ";color:var(--bad)}
-  .formula{font-family:ui-monospace,Menlo,monospace;background:#1c1c1c;color:#f7f6f2;padding:14px 18px;border-radius:8px;overflow-x:auto;font-size:.92rem}
-  ol.days{columns:2;column-gap:32px;padding-left:20px}
-  ol.days li{break-inside:avoid;margin-bottom:6px;font-size:.95rem}
-  footer{text-align:center;color:var(--muted);font-size:.85rem;padding:32px}
-  @media (max-width:640px){body{font-size:16px} ol.days{columns:1}}
-  @media print{nav.toc{display:none} details.post{break-inside:avoid} details.post .postbody{display:block}}
+:root{
+  --bg:#fbfaf7;--panel:#ffffff;--side:#f4f2ec;--ink:#1d1d1f;--muted:#62646b;--line:#e6e2d8;
+  --accent:#0a66c2;--accent-2:#e9f2fc;--good:#1f7a4a;--good-2:#e7f5ec;--bad:#b42318;--bad-2:#fdeceb;
+  --amber:#a15c07;--amber-2:#fdf4e3;--code:#16181d;--radius:14px;
+  --serif:"Iowan Old Style","Charter",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+}
+[data-theme=dark]{
+  --bg:#141518;--panel:#1c1d21;--side:#18191c;--ink:#ececec;--muted:#a3a5ad;--line:#2c2e33;
+  --accent:#5aa4ef;--accent-2:#1b2a3b;--good:#5cc98b;--good-2:#18291f;--bad:#f08a80;--bad-2:#311b19;
+  --amber:#f1b25a;--amber-2:#2f2416;--code:#0e0f12;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+button{font:inherit;cursor:pointer}
+
+/* layout */
+.layout{display:grid;grid-template-columns:290px 1fr;min-height:100vh}
+aside{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--side);border-right:1px solid var(--line);padding:22px 18px 40px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.05rem;margin-bottom:16px}
+.brand .logo{width:32px;height:32px;border-radius:8px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:.95rem}
+.search{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font-size:.92rem;outline:none}
+.search:focus{border-color:var(--accent)}
+.progress{margin:16px 0 6px;font-size:.8rem;color:var(--muted)}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar span{display:block;height:100%;width:0;background:var(--good);transition:width .4s}
+.navgroup{margin-top:20px}
+.navgroup h6{margin:0 0 6px;font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.navgroup a{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:.92rem}
+.navgroup a:hover{background:var(--panel)}
+.navgroup a.active{background:var(--accent-2);color:var(--accent);font-weight:600}
+.navgroup a .dot{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--muted);flex:none}
+.navgroup a.done .dot{background:var(--good);border-color:var(--good)}
+.navgroup a.hidden{display:none}
+.side-foot{margin-top:24px;display:flex;gap:8px}
+.chip{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:99px;padding:6px 12px;font-size:.8rem}
+
+main{min-width:0}
+.topbar{display:none}
+.content{max-width:780px;margin:0 auto;padding:40px 28px 120px}
+
+/* hero */
+.hero{padding:28px 0 12px}
+.eyebrow{display:inline-block;font-size:.78rem;font-weight:600;color:var(--accent);background:var(--accent-2);padding:4px 12px;border-radius:99px}
+.hero h1{font-family:var(--serif);font-size:clamp(2.2rem,5vw,3.3rem);line-height:1.12;letter-spacing:-.015em;margin:16px 0 14px}
+.hero p{font-size:1.15rem;color:var(--muted);margin:0 0 22px}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:22px 0 8px}
+.path{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;transition:transform .15s,border-color .15s}
+.path:hover{transform:translateY(-2px);border-color:var(--accent)}
+.path b{display:block;margin-bottom:2px}
+.path small{color:var(--muted);font-size:.86rem;line-height:1.5;display:block}
+.path .ico{font-size:1.4rem}
+
+/* articles */
+article{padding-top:64px;scroll-margin-top:12px}
+.art-head{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:22px}
+.art-meta{font-size:.8rem;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.art-meta .num{font-weight:700;color:var(--accent)}
+h2{font-family:var(--serif);font-size:2rem;line-height:1.2;letter-spacing:-.01em;margin:6px 0 6px}
+.tldr{font-size:1.06rem;color:var(--muted);margin:0}
+h3{font-size:1.18rem;margin:34px 0 10px}
+p{margin:0 0 14px}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+.card h4{margin:0 0 4px;font-size:1rem}
+.card p{margin:0;color:var(--muted);font-size:.93rem;line-height:1.6}
+.card .k{font-size:1.5rem;display:block;margin-bottom:4px}
+
+.callout{display:flex;gap:12px;padding:14px 18px;border-radius:12px;margin:18px 0;font-size:.96rem;line-height:1.6}
+.callout .i{font-size:1.2rem;line-height:1.4}
+.tip{background:var(--accent-2)}
+.warn{background:var(--amber-2)}
+.warn b{color:var(--amber)}
+
+.tablewrap{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:none}
+
+/* checklist */
+.checklist{list-style:none;padding:0;margin:14px 0}
+.checklist li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;cursor:pointer;transition:background .15s}
+.checklist li:hover{border-color:var(--accent)}
+.checklist .box{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid var(--muted);margin-top:2px;display:grid;place-items:center;color:#fff;font-size:.8rem}
+.checklist li.on{background:var(--good-2)}
+.checklist li.on .box{background:var(--good);border-color:var(--good)}
+.checklist li.on .t{text-decoration:line-through;color:var(--muted)}
+.checklist .t b{display:block}
+.checklist .t small{color:var(--muted);font-size:.86rem}
+
+/* anatomy diagram */
+.anatomy{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin:16px 0}
+.anatomy .row{display:grid;grid-template-columns:120px 1fr;border-bottom:1px solid var(--line)}
+.anatomy .row:last-child{border-bottom:none}
+.anatomy .lbl{padding:14px;font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.05em;background:var(--accent-2);color:var(--accent)}
+.anatomy .txt{padding:14px 16px;font-size:.95rem;white-space:pre-line}
+.anatomy .txt small{display:block;color:var(--muted);margin-top:6px;font-size:.84rem;white-space:normal}
+
+/* pillar tabs */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 10px}
+.tab{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;border-radius:99px;font-size:.88rem}
+.tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pane{display:none}
+.pane.on{display:block;animation:fade .25s}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.pane-intro{padding:16px 18px;border-radius:12px;background:var(--side);margin-bottom:12px;font-size:.95rem}
+.pane-intro b{display:block;font-size:1.05rem;margin-bottom:2px}
+
+/* post mock */
+.post{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);margin:14px 0;overflow:hidden}
+.post-h{display:flex;align-items:center;gap:10px;padding:14px 16px 6px}
+.avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#7c5cff);color:#fff;display:grid;place-items:center;font-weight:700}
+.post-h .who b{display:block;font-size:.92rem}
+.post-h .who small{color:var(--muted);font-size:.78rem}
+.post-h .copy{margin-left:auto;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:8px;padding:4px 10px;font-size:.78rem}
+.post-h .copy:hover{color:var(--accent);border-color:var(--accent)}
+.post-b{padding:6px 18px 14px;white-space:pre-line;font-size:.96rem;line-height:1.6}
+.post-b.clamp{max-height:8.2em;overflow:hidden;position:relative}
+.post-b.clamp::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3em;background:linear-gradient(transparent,var(--panel))}
+.more{border:none;background:none;color:var(--muted);padding:0 18px 12px;font-size:.88rem;font-weight:600}
+.why{border-top:1px dashed var(--line);padding:12px 18px;font-size:.87rem;color:var(--muted);background:var(--side)}
+.why b{color:var(--ink)}
+
+/* metric cards */
+.metric{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+.metric .mi{font-size:1.5rem}
+.metric h4{margin:0;font-size:1rem}
+.metric p{margin:2px 0 0;font-size:.92rem;color:var(--muted)}
+.metric .lv{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:99px;margin-left:6px;vertical-align:middle}
+.lv.h{background:var(--good-2);color:var(--good)}
+.lv.m{background:var(--amber-2);color:var(--amber)}
+.lv.l{background:var(--side);color:var(--muted)}
+
+.formula{font-family:ui-monospace,Menlo,monospace;background:var(--code);color:#e9e9e9;padding:16px 18px;border-radius:12px;font-size:.86rem;line-height:1.9;overflow-x:auto}
+
+/* calculator */
+.calc{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:16px 0}
+.calc .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.calc label{font-size:.78rem;color:var(--muted);display:block}
+.calc input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:.95rem}
+.calc .out{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.calc .out div{background:var(--side);border-radius:10px;padding:10px 12px}
+.calc .out b{display:block;font-size:1.35rem}
+.calc .out small{color:var(--muted);font-size:.78rem}
+.verdict{margin-top:12px;font-size:.92rem}
+
+/* timeline */
+.timeline{position:relative;margin:18px 0;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.step{position:relative;margin-bottom:18px}
+.step::before{content:"";position:absolute;left:-23px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--bg)}
+.step b{display:block}
+.step small{color:var(--muted);font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.step p{color:var(--muted);font-size:.94rem;margin:2px 0 0}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.two ul{margin:8px 0 0;padding-left:18px;font-size:.93rem}
+.two li{margin-bottom:4px}
+.good h4{color:var(--good)} .bad h4{color:var(--bad)}
+
+/* 30 day */
+.weeks{display:grid;gap:14px;margin:16px 0}
+.week{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+.week h4{margin:0 0 8px}
+.week h4 span{font-weight:500;color:var(--muted);font-size:.86rem;margin-left:6px}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}
+.day{display:flex;gap:8px;align-items:flex-start;font-size:.89rem;padding:7px 9px;border-radius:8px;cursor:pointer;line-height:1.45}
+.day:hover{background:var(--side)}
+.day .n{flex:none;width:24px;height:24px;border-radius:6px;background:var(--side);display:grid;place-items:center;font-size:.75rem;font-weight:700}
+.day.on .n{background:var(--good);color:#fff}
+.day.on span:last-child{color:var(--muted);text-decoration:line-through}
+
+/* glossary */
+.gloss dt{font-weight:700;margin-top:12px}
+.gloss dd{margin:2px 0 0;color:var(--muted);font-size:.94rem}
+
+.next{display:flex;justify-content:space-between;gap:10px;margin-top:34px}
+.next a{flex:1;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:var(--panel);font-size:.9rem}
+.next a:hover{border-color:var(--accent)}
+.next a small{display:block;color:var(--muted);font-size:.76rem}
+.next a.r{text-align:right}
+
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:.88rem;transition:transform .25s;z-index:50}
+.toast.show{transform:translateX(-50%) translateY(0)}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:40px 0 0;border-top:1px solid var(--line);margin-top:60px}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  aside{position:fixed;inset:0 25% 0 0;max-width:320px;z-index:40;transform:translateX(-105%);transition:transform .25s;box-shadow:0 0 40px rgba(0,0,0,.2)}
+  aside.open{transform:none}
+  .topbar{display:flex;position:sticky;top:0;z-index:30;align-items:center;gap:10px;padding:10px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+  .topbar button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:6px 10px}
+  .content{padding:20px 18px 100px}
+  .two{grid-template-columns:1fr}
+  .anatomy .row{grid-template-columns:1fr}
+  body{font-size:16px}
+}
+@media print{aside,.topbar,.tabs,.copy,.more{display:none!important}.layout{display:block}.pane{display:block!important}.post-b.clamp{max-height:none}.post-b.clamp::after{display:none}}
 </style>
 </head>
 <body>
+<div class="layout">
 
-<header class="hero">
-  <h1>The LinkedIn Posting Docket</h1>
-  <p>How to start, what to post, how often, how the feed decides who sees it, and how to read your numbers.</p>
-</header>
+<aside id="side">
+  <div class="brand"><div class="logo">in</div>LinkedIn Starter KB</div>
+  <input class="search" id="search" type="search" placeholder="Search topics…  ( / )" aria-label="Search">
+  <div class="progress"><span id="ptext">0 of 11 read</span></div>
+  <div class="bar"><span id="pbar"></span></div>
 
-<nav class="toc">
-  <a href="#why">1 · Why</a><a href="#start">2 · Before you start</a><a href="#anatomy">3 · Anatomy</a><a href="#formats">4 · Formats</a><a href="#cadence">5 · Cadence</a><a href="#pillars">6 · Content pillars</a><a href="#algo">7 · How posts work</a><a href="#metrics">8 · Metrics</a><a href="#dos">9 · Do's &amp; Don'ts</a><a href="#plan">10 · 30-day plan</a>
-</nav>
+  <nav id="nav">
+    <div class="navgroup"><h6>Start here</h6>
+      <a href="#welcome" data-k="welcome start begin intro"><span class="dot"></span>Welcome &amp; how to use this</a>
+      <a href="#why" data-k="why benefits reasons"><span class="dot"></span>Why post on LinkedIn</a>
+      <a href="#setup" data-k="profile setup photo banner headline about featured"><span class="dot"></span>Set up your profile</a>
+    </div>
+    <div class="navgroup"><h6>Writing</h6>
+      <a href="#anatomy" data-k="anatomy hook body cta hashtags structure write"><span class="dot"></span>Anatomy of a great post</a>
+      <a href="#formats" data-k="formats carousel video image poll text"><span class="dot"></span>Formats</a>
+      <a href="#pillars" data-k="pillars topics d2c ai emotions fear insecurity new learning rethink systems examples"><span class="dot"></span>Topics &amp; example posts</a>
+    </div>
+    <div class="navgroup"><h6>Habits</h6>
+      <a href="#cadence" data-k="cadence frequency how often routine schedule daily time"><span class="dot"></span>How often to post</a>
+      <a href="#rules" data-k="dos donts mistakes rules"><span class="dot"></span>Do's &amp; don'ts</a>
+    </div>
+    <div class="navgroup"><h6>Growth</h6>
+      <a href="#algo" data-k="algorithm how posts work reach distribution feed"><span class="dot"></span>How the feed works</a>
+      <a href="#metrics" data-k="metrics impressions engagement reach comments saves analytics numbers rate"><span class="dot"></span>Metrics explained</a>
+    </div>
+    <div class="navgroup"><h6>Action</h6>
+      <a href="#plan" data-k="30 day plan checklist start"><span class="dot"></span>Your 30-day plan</a>
+    </div>
+  </nav>
+  <div class="side-foot">
+    <button class="chip" id="theme">🌙 Dark mode</button>
+    <button class="chip" id="reset" title="Reset progress">↺ Reset</button>
+  </div>
+</aside>
 
 <main>
+<div class="topbar"><button id="menu">☰ Menu</button><b>LinkedIn Starter KB</b></div>
+<div class="content">
 
-<!-- 1 -->
-<section id="why">
-  <h2><span class="num">01</span>Why post on LinkedIn</h2>
-  <p class="lede">LinkedIn is the only major feed where people show up in a professional mindset. A consistent posting habit compounds into reputation.</p>
-  <div class="grid">
-    <div class="card"><h4>Visibility</h4><p>Recruiters, founders and clients find you through your posts, not only your profile.</p></div>
-    <div class="card"><h4>Credibility</h4><p>Showing your thinking in public builds trust faster than a résumé line.</p></div>
-    <div class="card"><h4>Opportunities</h4><p>Jobs, collaborations, speaking invites and customers often start in the DMs after a post.</p></div>
-    <div class="card"><h4>Clarity</h4><p>Writing every day forces you to sharpen what you actually think.</p></div>
+<!-- WELCOME -->
+<article id="welcome" style="padding-top:0">
+  <div class="hero">
+    <span class="eyebrow">📘 Knowledge base · for day-one posters</span>
+    <h1>Starting on LinkedIn today?<br>Everything you need is here.</h1>
+    <p>No fluff, no hacks. A practical guide to setting up, writing posts people actually read, posting consistently, and understanding your numbers.</p>
   </div>
-</section>
+  <div class="callout tip"><span class="i">🧭</span><div><b>How to use this:</b> read top to bottom once (about 25 minutes), then come back to the article you need. Your reading progress and checklists are saved in this browser. Press <b>/</b> to search.</div></div>
+  <h3>Pick your path</h3>
+  <div class="paths">
+    <a class="path" href="#setup"><span class="ico">🚀</span><b>I haven't posted yet</b><small>Fix your profile, then write your first post today.</small></a>
+    <a class="path" href="#pillars"><span class="ico">✍️</span><b>I don't know what to write</b><small>6 topics with 15 ready-to-adapt example posts.</small></a>
+    <a class="path" href="#metrics"><span class="ico">📊</span><b>I post but nothing happens</b><small>Understand reach vs. engagement and fix the right thing.</small></a>
+    <a class="path" href="#plan"><span class="ico">🗓️</span><b>Just give me a plan</b><small>A day-by-day 30-day checklist.</small></a>
+  </div>
+</article>
 
-<!-- 2 -->
-<section id="start">
-  <h2><span class="num">02</span>Before you start</h2>
-  <p class="lede">Your profile is the landing page for every post. Fix it before you push traffic to it.</p>
-  <h3>Profile checklist</h3>
-  <div class="tablewrap"><table>
-    <tr><th>Element</th><th>What good looks like</th></tr>
-    <tr><td>Photo</td><td>Clear face, good light, plain background, smiling. Friendly beats corporate.</td></tr>
-    <tr><td>Banner</td><td>States what you talk about, e.g. "Writing daily on D2C, AI &amp; rethinking systems".</td></tr>
-    <tr><td>Headline</td><td>Who you help + what you talk about. Not just "Student at X" or "Manager at Y".</td></tr>
-    <tr><td>About</td><td>A short story: who you are, what you're exploring, why people should follow.</td></tr>
-    <tr><td>Featured</td><td>Pin your 2–3 best posts, a portfolio, or a newsletter.</td></tr>
-    <tr><td>Creator mode / Follow button</td><td>Make "Follow" the primary button so readers can subscribe without a connection request.</td></tr>
-  </table></div>
-  <h3>Answer three questions first</h3>
+<!-- WHY -->
+<article id="why">
+  <div class="art-head"><div class="art-meta"><span class="num">01</span><span>⏱ 2 min read</span></div>
+    <h2>Why post on LinkedIn</h2><p class="tldr">TL;DR: it's the one feed where people are in a work mindset. Consistent posting turns into reputation, and reputation turns into opportunities.</p></div>
   <div class="grid">
-    <div class="card"><h4>Who is it for?</h4><p>Pick one primary reader, e.g. early-career marketers, D2C founders, or product people curious about AI.</p></div>
-    <div class="card"><h4>What will you talk about?</h4><p>3–6 content pillars (see section 6). Repetition builds association.</p></div>
-    <div class="card"><h4>What do you want?</h4><p>A job, clients, a network, or authority. Your goal decides which metrics matter.</p></div>
+    <div class="card"><span class="k">👀</span><h4>Visibility</h4><p>Recruiters, founders and clients discover you through posts, not just profiles.</p></div>
+    <div class="card"><span class="k">🤝</span><h4>Credibility</h4><p>Thinking in public builds trust faster than a résumé line ever can.</p></div>
+    <div class="card"><span class="k">📬</span><h4>Opportunities</h4><p>Jobs, collaborations and customers often start in the DMs after a post.</p></div>
+    <div class="card"><span class="k">🧠</span><h4>Clarity</h4><p>Writing every day sharpens what you actually think.</p></div>
   </div>
-</section>
+  <div class="callout warn"><span class="i">⚠️</span><div><b>Set expectations:</b> most people see slow numbers for the first 4–8 weeks. That's normal. You're building a habit and a library of posts, not going viral.</div></div>
+</article>
 
-<!-- 3 -->
-<section id="anatomy">
-  <h2><span class="num">03</span>Anatomy of a great post</h2>
-  <p class="lede">Every strong post has the same skeleton: <b>Hook → Value → CTA</b>.</p>
+<!-- SETUP -->
+<article id="setup">
+  <div class="art-head"><div class="art-meta"><span class="num">02</span><span>⏱ 4 min read</span><span>✅ Interactive checklist</span></div>
+    <h2>Set up your profile</h2><p class="tldr">TL;DR: every post sends people to your profile. Make it clear who you are and what you talk about before you push traffic there.</p></div>
+  <p>Tick these off as you go (they're saved):</p>
+  <ul class="checklist" data-list="setup">
+    <li><span class="box">✓</span><span class="t"><b>Photo</b><small>Clear face, good light, plain background, smiling. Friendly beats corporate.</small></span></li>
+    <li><span class="box">✓</span><span class="t"><b>Banner</b><small>Say what you post about: "Writing daily on D2C, AI &amp; rethinking systems".</small></span></li>
+    <li><span class="box">✓</span><span class="t"><b>Headline</b><small>Who you help + what you talk about. Not just "Student at X".</small></span></li>
+    <li><span class="box">✓</span><span class="t"><b>About section</b><small>A short story: who you are, what you're exploring, why someone should follow.</small></span></li>
+    <li><span class="box">✓</span><span class="t"><b>Featured</b><small>Pin your best 2–3 posts, a portfolio or a newsletter (once you have them).</small></span></li>
+    <li><span class="box">✓</span><span class="t"><b>Follow as primary button</b><small>So readers can subscribe without sending a connection request.</small></span></li>
+  </ul>
+  <h3>Headline formula</h3>
+  <div class="formula">[Role / what you do] · [Who you help or what you explore] · [Proof or topic]<br><br>e.g. "Marketing @ StartupX · Breaking down D2C brands &amp; AI tools · Writing daily"</div>
+  <h3>Answer three questions before your first post</h3>
   <div class="grid">
-    <div class="card"><h4>1. Hook (first 2 lines)</h4><p>Only about 2–3 lines show before "…see more". Use a bold claim, a number, a surprising confession, or a tension.</p></div>
-    <div class="card"><h4>2. Body</h4><p>One idea per post. Short lines. White space. Lists. Write like you talk.</p></div>
-    <div class="card"><h4>3. Value</h4><p>The reader should leave with a lesson, a framework, a data point or a feeling.</p></div>
-    <div class="card"><h4>4. CTA</h4><p>End with a specific question that is easy to answer. "What's one…?" beats "Thoughts?"</p></div>
-    <div class="card"><h4>5. Hashtags</h4><p>3–5 relevant ones at the end. They're a minor signal, so don't stuff them.</p></div>
-    <div class="card"><h4>6. Mentions</h4><p>Tag only people who are genuinely part of the story and likely to respond.</p></div>
+    <div class="card"><span class="k">🎯</span><h4>Who is it for?</h4><p>One primary reader. "Early-career marketers" beats "everyone".</p></div>
+    <div class="card"><span class="k">🧩</span><h4>What will you talk about?</h4><p>3–6 recurring topics. Repetition builds association.</p></div>
+    <div class="card"><span class="k">🏁</span><h4>What do you want?</h4><p>A job, clients, network or authority. Your goal decides which metrics matter.</p></div>
   </div>
-  <h3>Hook patterns that work</h3>
+</article>
+
+<!-- ANATOMY -->
+<article id="anatomy">
+  <div class="art-head"><div class="art-meta"><span class="num">03</span><span>⏱ 4 min read</span></div>
+    <h2>Anatomy of a great post</h2><p class="tldr">TL;DR: Hook → Value → Call to action. Get the first two lines right, keep one idea per post, end with an easy question.</p></div>
+  <p>Here's one post broken into its parts:</p>
+  <div class="anatomy">
+    <div class="row"><div class="lbl">Hook</div><div class="txt">For 2 years I didn't speak in meetings.
+Not because I had nothing to say.<small>Only about 2–3 lines show before "…see more". This is your headline: confession, number, contrast or tension.</small></div></div>
+    <div class="row"><div class="lbl">Tension</div><div class="txt">Because I was afraid of being wrong.<small>Name the problem or feeling. This is where readers think "that's me".</small></div></div>
+    <div class="row"><div class="lbl">Value</div><div class="txt">Now I follow one rule: say one thing in every meeting. Even a question counts.<small>The takeaway: a lesson, rule, framework or data point.</small></div></div>
+    <div class="row"><div class="lbl">Punchline</div><div class="txt">Fear doesn't go away. You just stop letting it vote.<small>A short, quotable line. This is what gets reposted.</small></div></div>
+    <div class="row"><div class="lbl">CTA</div><div class="txt">Has fear ever kept you quiet?<small>Specific and easy to answer. "What's one…?" beats "Thoughts?"</small></div></div>
+  </div>
+  <h3>Six hook patterns that work</h3>
   <div class="tablewrap"><table>
     <tr><th>Pattern</th><th>Example</th></tr>
     <tr><td>Confession</td><td>"I almost quit my job last month."</td></tr>
     <tr><td>Number</td><td>"3 D2C brands grew 10x with zero ad spend. Same playbook."</td></tr>
     <tr><td>Contrarian</td><td>"Hard work is overrated. Systems aren't."</td></tr>
     <tr><td>Curiosity gap</td><td>"The best onboarding I've seen hides 90% of the product."</td></tr>
-    <tr><td>Before/after</td><td>"Last year: 40 followers. Today: 4,000. What changed:"</td></tr>
+    <tr><td>Before / after</td><td>"Last year: 40 followers. Today: 4,000. What changed:"</td></tr>
+    <tr><td>Direct question</td><td>"Why does every skincare brand sell a ₹299 mini?"</td></tr>
   </table></div>
-</section>
+  <h3>Formatting rules</h3>
+  <div class="grid">
+    <div class="card"><h4>Short lines</h4><p>1–2 sentences per line. White space makes posts feel easy.</p></div>
+    <div class="card"><h4>One idea</h4><p>If you have two ideas, you have two posts.</p></div>
+    <div class="card"><h4>3–5 hashtags</h4><p>At the end, relevant only. They're a minor signal.</p></div>
+    <div class="card"><h4>Tag with care</h4><p>Only people who are genuinely part of the story.</p></div>
+  </div>
+</article>
 
-<!-- 4 -->
-<section id="formats">
-  <h2><span class="num">04</span>Formats &amp; when to use them</h2>
+<!-- FORMATS -->
+<article id="formats">
+  <div class="art-head"><div class="art-meta"><span class="num">04</span><span>⏱ 2 min read</span></div>
+    <h2>Formats &amp; when to use them</h2><p class="tldr">TL;DR: start with text posts. Add carousels for frameworks once you've found what resonates.</p></div>
   <div class="tablewrap"><table>
     <tr><th>Format</th><th>Best for</th><th>Tip</th></tr>
-    <tr><td>Text only</td><td>Stories, opinions, emotions, TIL</td><td>Fastest to make; lives or dies on the hook.</td></tr>
-    <tr><td>Carousel (PDF)</td><td>Frameworks, teardowns, step-by-steps</td><td>One idea per slide, big text, 6–10 slides. High dwell time and saves.</td></tr>
-    <tr><td>Single image</td><td>Screenshots, charts, behind-the-scenes</td><td>The image should add info, not decorate.</td></tr>
-    <tr><td>Short video</td><td>Explaining, demos, personality</td><td>Captions on; first 3 seconds = hook.</td></tr>
-    <tr><td>Poll</td><td>Quick opinion pulse</td><td>Use sparingly; follow up with a post on the results.</td></tr>
-    <tr><td>Article / Newsletter</td><td>Long-form depth</td><td>Good for authority, lower reach in feed.</td></tr>
+    <tr><td>📝 Text</td><td>Stories, opinions, emotions, TIL</td><td>Fastest to make; lives or dies on the hook.</td></tr>
+    <tr><td>📑 Carousel (PDF)</td><td>Frameworks, teardowns, step-by-steps</td><td>6–10 slides, one idea each, big text. High dwell time and saves.</td></tr>
+    <tr><td>🖼️ Image</td><td>Screenshots, charts, behind-the-scenes</td><td>The image should add information, not decorate.</td></tr>
+    <tr><td>🎥 Short video</td><td>Explaining, demos, personality</td><td>Captions on; the first 3 seconds are your hook.</td></tr>
+    <tr><td>📊 Poll</td><td>Quick opinion check</td><td>Use rarely; follow up with a post on the results.</td></tr>
+    <tr><td>📰 Article / newsletter</td><td>Long-form depth</td><td>Builds authority; lower reach in the feed.</td></tr>
   </table></div>
-</section>
+</article>
 
-<!-- 5 -->
-<section id="cadence">
-  <h2><span class="num">05</span>Posting cadence</h2>
-  <p class="lede">Volume builds skill and data. The more you post (well), the faster you learn what works.</p>
-  <div class="grid">
-    <div class="card"><span class="tag">Weeks 1–2</span><h4>Starter: 1 post / day</h4><p>Every weekday. Builds the habit and gives you 10 data points in two weeks.</p></div>
-    <div class="card"><span class="tag">Week 3+</span><h4>Growth: 2 posts / day</h4><p>One main pillar post (morning) + one lighter TIL / reflection (evening). Space them 6+ hours apart so they don't compete.</p></div>
-    <div class="card"><span class="tag">Always</span><h4>Weekends</h4><p>Optional. Lower competition can mean good reach for reflective posts.</p></div>
+<!-- PILLARS -->
+<article id="pillars">
+  <div class="art-head"><div class="art-meta"><span class="num">05</span><span>⏱ 8 min read</span><span>📋 Copyable templates</span></div>
+    <h2>Topics &amp; example posts</h2><p class="tldr">TL;DR: six topics ("pillars") keep you varied but recognisable. Pick a tab, read the examples, and hit <b>Copy</b> to adapt one.</p></div>
+  <div class="callout warn"><span class="i">✏️</span><div><b>Make them yours:</b> numbers and brands in these examples are illustrative. Always swap in your own real stories and data.</div></div>
+
+  <div class="tabs" id="tabs">
+    <button class="tab on" data-p="d2c">🛍️ D2C brands</button>
+    <button class="tab" data-p="ai">🤖 AI</button>
+    <button class="tab" data-p="emo">💭 Emotions</button>
+    <button class="tab" data-p="new">📰 What's new</button>
+    <button class="tab" data-p="til">📚 Daily learning</button>
+    <button class="tab" data-p="re">🔁 Rethink systems</button>
   </div>
-  <h3>The daily routine (~60–75 min)</h3>
-  <div class="tablewrap"><table>
-    <tr><th>When</th><th>What</th><th>Time</th></tr>
-    <tr><td>Before posting</td><td>Comment thoughtfully on 5 posts in your niche (warms up your network)</td><td>15 min</td></tr>
-    <tr><td>Morning (8–10 am)</td><td>Publish the main pillar post</td><td>—</td></tr>
-    <tr><td>First 60–90 min</td><td>Reply to every comment with a real answer or follow-up question</td><td>20 min</td></tr>
-    <tr><td>Midday</td><td>10 more meaningful comments on others' posts</td><td>15 min</td></tr>
-    <tr><td>Evening (5–7 pm)</td><td>Publish the TIL / lighter post</td><td>10 min</td></tr>
-    <tr><td>End of day</td><td>Capture 3 ideas in your idea bank</td><td>5 min</td></tr>
-  </table></div>
-  <h3>Batching</h3>
-  <p>Block 2 hours every Sunday to draft the week's main posts. Keep an "idea bank" (Notes / Notion) where you dump every observation, quote and question during the day.</p>
-  <div class="callout warn"><b>Quality guardrail:</b> 2 posts a day only works if each one gives value. If the second post is filler, drop it; one strong post beats two weak ones, because low engagement on one post can also make your next one start slower.</div>
-</section>
 
-<!-- 6 -->
-<section id="pillars">
-  <h2><span class="num">06</span>Content pillars &amp; example posts</h2>
-  <p class="lede">Six pillars keep you varied but recognisable. Expand any example to read the full post and why it works.</p>
-
-  <h3>Weekly rotation</h3>
-  <div class="tablewrap"><table>
-    <tr><th>Day</th><th>Main post (morning)</th><th>Second post (evening)</th></tr>
-    <tr><td>Mon</td><td>D2C brands</td><td>Today I learned</td></tr>
-    <tr><td>Tue</td><td>AI</td><td>Today I learned</td></tr>
-    <tr><td>Wed</td><td>Human emotions</td><td>Today I learned</td></tr>
-    <tr><td>Thu</td><td>What's new (AI &amp; consumer)</td><td>Today I learned</td></tr>
-    <tr><td>Fri</td><td>Rethink systems</td><td>Week recap / TIL</td></tr>
-  </table></div>
-
-  <!-- D2C -->
-  <div class="card pillar">
-    <h3 style="margin-top:0">🛍️ Pillar 1: Direct-to-Consumer (D2C) brands</h3>
-    <p>Brand teardowns, pricing psychology, packaging, community, growth tactics, founder lessons. Posts like this signal business sense.</p>
-  </div>
-  <details class="post"><summary>Example: The brand teardown</summary><div class="postbody">This brand sells ₹500 socks.
+  <div class="pane on" id="p-d2c">
+    <div class="pane-intro"><b>Direct-to-Consumer brands</b>Brand teardowns, pricing psychology, packaging, community and founder lessons. Signals business sense. <i>Track: saves &amp; profile views.</i></div>
+    <div class="post" data-why="A number plus a contradiction in the hook, a skimmable list and a CTA that invites people to name brands."><div class="post-b">This brand sells ₹500 socks.
 And has a 3-month waitlist.
 
-Here's the playbook (steal it):
+Here's the playbook:
 
 1. They sell a story, not socks: every pair is named after a city.
 2. Limited drops. Scarcity does the marketing.
 3. Packaging people film. Unboxing = free ads.
-4. A WhatsApp community of 20,000 buyers who vote on the next design.
+4. A WhatsApp community of buyers who vote on the next design.
 5. Zero discounts. Ever. Price = identity.
 
 Product is table stakes.
 Brand is the moat.
 
-Which D2C brand do you think nails this?
-<span class="why">Why it works: a number plus a contradiction in the hook, a skimmable list, and a CTA that invites people to name brands (easy comments).</span></div></details>
-  <details class="post"><summary>Example: The pricing insight</summary><div class="postbody">Why does every D2C skincare brand sell a ₹299 "mini"?
+Which D2C brand do you think nails this?</div></div>
+    <div class="post" data-why="Explains something everyone sees but never thinks about. A classic 'aha' post that gets saved."><div class="post-b">Why does every D2C skincare brand sell a ₹299 "mini"?
 
 It's not for profit.
 It's to remove fear.
@@ -205,28 +394,23 @@ The mini is a trial with no risk. Once you trust it, the ₹1,499 full size feel
 
 Lowest-risk first purchase → highest-value repeat purchase.
 
-Where else have you seen this trick?
-<span class="why">Why it works: it explains something people see every day but never thought about, the classic "aha" post that gets saved.</span></div></details>
-  <details class="post"><summary>Example: The founder lesson</summary><div class="postbody">I spoke to a D2C founder doing ₹2 Cr/month.
+Where else have you seen this trick?</div></div>
+    <div class="post" data-why="Real conversations with specifics plus a quotable closing line that drives reposts. Use real numbers only."><div class="post-b">I spoke to a D2C founder last week.
 
 I asked: "What was your biggest mistake?"
 
 "Scaling ads before fixing repeat purchase."
 
-Their first-year CAC was ₹800. Repeat rate: 9%.
 They were buying customers who never came back.
 
-Fixing retention first would have saved ₹60 lakh.
+Fixing retention first would have saved them months of burn.
 
-Acquisition is renting. Retention is owning.
-<span class="why">Why it works: real-sounding specifics and a quotable closing line that drives reposts. (Use only real conversations and numbers.)</span></div></details>
-
-  <!-- AI -->
-  <div class="card pillar">
-    <h3 style="margin-top:0">🤖 Pillar 2: AI</h3>
-    <p>Practical workflows, prompts, tools you actually use, honest takes on what AI does well and badly.</p>
+Acquisition is renting. Retention is owning.</div></div>
   </div>
-  <details class="post"><summary>Example: The workflow post</summary><div class="postbody">I replaced 2 hours of weekly reporting with one AI workflow.
+
+  <div class="pane" id="p-ai">
+    <div class="pane-intro"><b>AI</b>Practical workflows, tools you actually use, honest takes on what AI does well and badly. <i>Track: saves &amp; reposts.</i></div>
+    <div class="post" data-why="Concrete, repeatable steps get saved. A clear time saving makes a strong hook."><div class="post-b">I replaced 2 hours of weekly reporting with one AI workflow.
 
 Here's exactly how:
 
@@ -238,29 +422,23 @@ Here's exactly how:
 The AI does the grunt work.
 I do the thinking.
 
-Saved: 1 hr 50 min every week.
-
-What task would you automate first?
-<span class="why">Why it works: concrete, repeatable steps get saved. A clear time saving is a strong hook.</span></div></details>
-  <details class="post"><summary>Example: The honest take</summary><div class="postbody">AI made my writing faster.
+What task would you automate first?</div></div>
+    <div class="post" data-why="Vulnerability plus a contrarian lesson. It invites debate in the comments."><div class="post-b">AI made my writing faster.
 It also made it worse.
 
 For 3 weeks I let AI draft everything.
-Engagement dropped 40%.
+My engagement dropped.
 
 People can feel when there's no person behind the words.
 
 Now: I write the messy first draft. AI only edits.
 
-Use AI for speed. Never for voice.
-<span class="why">Why it works: vulnerability plus a contrarian lesson. It invites debate in the comments.</span></div></details>
-
-  <!-- Emotions -->
-  <div class="card pillar">
-    <h3 style="margin-top:0">💭 Pillar 3: Human emotions</h3>
-    <p>Fear, insecurity, imposter syndrome, comparison, burnout, rejection. These are the most relatable posts and often your most-commented.</p>
+Use AI for speed. Never for voice.</div></div>
   </div>
-  <details class="post"><summary>Example: Fear</summary><div class="postbody">For 2 years I didn't speak in meetings.
+
+  <div class="pane" id="p-emo">
+    <div class="pane-intro"><b>Human emotions: fear, insecurity, self-doubt</b>The most relatable posts, and often your most-commented. Be honest, then give the reader something to use. <i>Track: comments &amp; engagement rate.</i></div>
+    <div class="post" data-why="A personal confession, a turning-point quote and a simple rule readers can adopt. Comments become stories."><div class="post-b">For 2 years I didn't speak in meetings.
 
 Not because I had nothing to say.
 Because I was afraid of being wrong.
@@ -273,9 +451,8 @@ Even a question counts.
 
 Fear doesn't go away. You just stop letting it vote.
 
-Has fear ever kept you quiet?
-<span class="why">Why it works: a personal confession, a turning-point quote and a simple rule readers can adopt. Comments become stories.</span></div></details>
-  <details class="post"><summary>Example: Insecurity / comparison</summary><div class="postbody">Everyone on LinkedIn seems to be getting promoted.
+Has fear ever kept you quiet?</div></div>
+    <div class="post" data-why="Short and warm, so it's easy to react to and share. Works as a lighter evening post."><div class="post-b">Everyone on LinkedIn seems to be getting promoted.
 
 Except me. (Or so it felt last Tuesday.)
 
@@ -283,9 +460,8 @@ Reminder to myself, and maybe you:
 You're comparing your behind-the-scenes to everyone's highlight reel.
 
 Your timeline isn't late.
-It's yours.
-<span class="why">Why it works: short and warm, so it's easy to react to and share. Works best as a lighter evening post.</span></div></details>
-  <details class="post"><summary>Example: Imposter syndrome</summary><div class="postbody">I got the job.
+It's yours.</div></div>
+    <div class="post" data-why="Names a feeling, then gives tools, so it gets both emotional comments and saves."><div class="post-b">I got the job.
 Then spent 3 months waiting to be "found out."
 
 What helped:
@@ -293,17 +469,14 @@ What helped:
 • Asking: "What evidence says I don't belong?" (usually none)
 • Realising the people I admired felt the same
 
-Imposter syndrome usually means you're growing.
-<span class="why">Why it works: names a feeling, then gives tools, so it gets both emotional comments and saves.</span></div></details>
-
-  <!-- What's new -->
-  <div class="card pillar">
-    <h3 style="margin-top:0">📰 Pillar 4: What's new in AI &amp; consumer products</h3>
-    <p>Weekly roundups and quick reactions to launches. Your edge is the <i>take</i>, not the news.</p>
+Imposter syndrome usually means you're growing.</div></div>
   </div>
-  <details class="post"><summary>Example: The weekly roundup</summary><div class="postbody">5 AI &amp; consumer launches this week, and the one that actually matters:
 
-1. [Launch 1]: what it does in one line
+  <div class="pane" id="p-new">
+    <div class="pane-intro"><b>What's new in AI &amp; consumer products</b>Roundups and quick reactions. Your edge is the <i>take</i>, not the news. <i>Track: impressions &amp; reach.</i></div>
+    <div class="post" data-why="A recurring format trains your audience to come back. 'The one that matters' adds your judgement. Great as a carousel."><div class="post-b">5 AI &amp; consumer launches this week, and the one that actually matters:
+
+1. [Launch 1]: what it does, in one line
 2. [Launch 2]: …
 3. [Launch 3]: …
 4. [Launch 4]: …
@@ -312,50 +485,41 @@ Imposter syndrome usually means you're growing.
 The one to watch: #3.
 Why: it changes how people [buy / work / decide], not just how fast.
 
-Follow for this every Thursday.
-<span class="why">Why it works: a recurring format trains your audience to come back. The "one that matters" angle adds your judgement. Great as a carousel.</span></div></details>
-  <details class="post"><summary>Example: The quick reaction</summary><div class="postbody">[Brand] just launched [product].
+I post this every Thursday. Follow along.</div></div>
+    <div class="post" data-why="Speed plus a different angle. Post within 24 hours of the news."><div class="post-b">[Brand] just launched [product].
 
 Everyone is talking about the feature.
 I'm looking at the pricing.
 
 Here's why that's the real story: …
 
-What's your take: hype or here to stay?
-<span class="why">Why it works: speed plus a different angle. Post within 24 hours of the news.</span></div></details>
-
-  <!-- TIL -->
-  <div class="card pillar">
-    <h3 style="margin-top:0">📚 Pillar 5: What I'm learning every day</h3>
-    <p>"Learning in public": daily, short, honest notes. Ideal as your second post of the day.</p>
+Hype, or here to stay?</div></div>
   </div>
-  <details class="post"><summary>Example: Daily learning log</summary><div class="postbody">Day 14 of learning in public.
+
+  <div class="pane" id="p-til">
+    <div class="pane-intro"><b>What I'm learning every day</b>Learning in public: short, honest daily notes. Ideal as your second post of the day. <i>Track: consistency &amp; comments.</i></div>
+    <div class="post" data-why="The day counter creates a series, and the teaser at the end brings readers back."><div class="post-b">Day 14 of learning in public.
 
 Today I learned: the best onboarding hides features.
 
-Notion shows you one empty page.
-Duolingo asks for one lesson, not a sign-up.
+Some of the best apps show you one empty page, or ask for one small action before sign-up.
 
 Less choice → faster first win → higher retention.
 
-Tomorrow: why "free trials" might be killing conversions.
-<span class="why">Why it works: the day counter creates a series, and the teaser at the end brings readers back.</span></div></details>
-  <details class="post"><summary>Example: Learning from a mistake</summary><div class="postbody">Today's lesson came from a mistake.
+Tomorrow: why free trials might be hurting conversions.</div></div>
+    <div class="post" data-why="Short, honest and useful, and the question invites shared stories."><div class="post-b">Today's lesson came from a mistake.
 
 I sent a proposal without asking the client's budget.
 They loved it. They couldn't afford it.
 
 Lesson: ask about budget in the first call, not the last.
 
-What's a lesson that cost you something?
-<span class="why">Why it works: short, honest and useful, and the question invites shared stories.</span></div></details>
-
-  <!-- Rethink -->
-  <div class="card pillar">
-    <h3 style="margin-top:0">🔁 Pillar 6: Rethink systems</h3>
-    <p>Question defaults in work, education, hiring, productivity and organisations. Opinion posts that spark debate.</p>
+What's a lesson that cost you something?</div></div>
   </div>
-  <details class="post"><summary>Example: Productivity</summary><div class="postbody">We still measure productivity by hours online.
+
+  <div class="pane" id="p-re">
+    <div class="pane-intro"><b>Rethink systems</b>Question defaults in work, education, hiring and productivity. Opinion posts that spark healthy debate. <i>Track: comment depth &amp; reposts.</i></div>
+    <div class="post" data-why="Challenges a shared default, offers an alternative and asks for opinions, which produces debate-heavy comments."><div class="post-b">We still measure productivity by hours online.
 
 Green dot on Slack = working.
 Late replies = lazy.
@@ -369,9 +533,8 @@ What if we measured:
 
 Time is an input. Not the output.
 
-What would you measure instead?
-<span class="why">Why it works: challenges a shared default, offers an alternative and asks for opinions, which produces debate-heavy comments.</span></div></details>
-  <details class="post"><summary>Example: Hiring</summary><div class="postbody">Rethinking hiring:
+What would you measure instead?</div></div>
+    <div class="post" data-why="A contrarian stance plus a concrete alternative. HR and founder audiences repost this kind of thing."><div class="post-b">Rethinking hiring:
 
 We judge candidates on a 45-minute conversation.
 Then we're surprised when they don't fit the job.
@@ -379,151 +542,257 @@ Then we're surprised when they don't fit the job.
 Alternative: a paid 2-hour real task.
 The candidate sees the work. You see the work.
 
-Interviews test talking. Jobs need doing.
-<span class="why">Why it works: a contrarian stance plus a concrete alternative. HR and founder audiences repost this kind of thing.</span></div></details>
-  <details class="post"><summary>Example: Education</summary><div class="postbody">School taught me to find the right answer.
+Interviews test talking. Jobs need doing.</div></div>
+    <div class="post" data-why="A punchy contrast, very short, and a broad, inviting question."><div class="post-b">School taught me to find the right answer.
 
 Work asks me to find the right question.
 
 Nobody taught that.
 
-If you could add one subject to school, what would it be?
-<span class="why">Why it works: a punchy contrast, very short, and a broad, inviting question. These posts often get high comment counts.</span></div></details>
-</section>
-
-<!-- 7 -->
-<section id="algo">
-  <h2><span class="num">07</span>How LinkedIn posts work</h2>
-  <p class="lede">LinkedIn doesn't publish its full ranking system, but creators and LinkedIn's own engineering posts point to the same broad pattern.</p>
-
-  <h3>The life of a post</h3>
-  <div class="grid">
-    <div class="card"><span class="tag">Stage 1</span><h4>Quality check</h4><p>The post is classified (spam, low-quality or clear). Engagement bait and suspicious links can lower it here.</p></div>
-    <div class="card"><span class="tag">Stage 2 · first ~60–90 min</span><h4>Test audience</h4><p>Shown to a small slice of your connections and followers. How they react (stopping, reading, commenting) decides what happens next.</p></div>
-    <div class="card"><span class="tag">Stage 3</span><h4>Expansion</h4><p>If early signals are strong, it spreads further: more of your network, then 2nd-degree connections (via comments and reactions), then people interested in the topic.</p></div>
-    <div class="card"><span class="tag">Stage 4 · days 2–7</span><h4>Long tail</h4><p>Good posts can keep circulating for days, especially if comments keep coming in.</p></div>
+If you could add one subject to school, what would it be?</div></div>
   </div>
+</article>
 
-  <h3>The three rings of reach</h3>
-  <p><b>Ring 1: your network.</b> Connections and followers who interact with you often see you first. <b>Ring 2: their networks.</b> When someone comments, their connections may see it ("X commented on this"). <b>Ring 3: interest-based.</b> Strong, topic-specific posts get shown to people who follow those topics, even if they don't know you.</p>
-
-  <h3>Signals that help vs. hurt</h3>
+<!-- CADENCE -->
+<article id="cadence">
+  <div class="art-head"><div class="art-meta"><span class="num">06</span><span>⏱ 4 min read</span></div>
+    <h2>How often to post</h2><p class="tldr">TL;DR: 1 post a day for two weeks, then 2 a day (a main post plus a daily-learning post), spaced 6+ hours apart.</p></div>
   <div class="grid">
-    <div class="card"><h4 style="color:var(--good)">Helps</h4><p>• Dwell time (people stop and read)<br>• Meaningful comments (more than a few words)<br>• Your replies in the comments (conversation depth)<br>• Saves and sends (private shares)<br>• Reposts with commentary<br>• Consistent topic (the system learns your niche)<br>• Carousels (swipes = dwell time)</p></div>
-    <div class="card"><h4 style="color:var(--bad)">Hurts</h4><p>• External links in the post body (put the link in the first comment)<br>• Engagement bait ("Comment YES", "Like if…")<br>• Tagging people who don't engage<br>• Heavy editing right after publishing<br>• Too many hashtags<br>• Engagement pods (low-quality coordinated likes)<br>• Deleting and reposting the same content</p></div>
+    <div class="card"><span class="k">🌱</span><h4>Weeks 1–2 · 1 post/day</h4><p>Every weekday. Builds the habit and gives you 10 data points.</p></div>
+    <div class="card"><span class="k">🌿</span><h4>Week 3+ · 2 posts/day</h4><p>Main topic post in the morning + a lighter "today I learned" in the evening.</p></div>
+    <div class="card"><span class="k">🌤️</span><h4>Weekends · optional</h4><p>Lower competition; good for reflective posts. Or rest and batch.</p></div>
   </div>
-</section>
-
-<!-- 8 -->
-<section id="metrics">
-  <h2><span class="num">08</span>Metrics, explained in detail</h2>
-  <p class="lede">Every number tells you something different. Read them together, and judge each post by the metric that fits its purpose.</p>
-
-  <h3>The core metrics</h3>
+  <h3>Weekly topic rotation</h3>
   <div class="tablewrap"><table>
-    <tr><th>Metric</th><th>What it means</th><th>What it tells you</th></tr>
-    <tr><td><b>Impressions</b></td><td>Number of times your post was shown on screen. One person seeing it 3 times counts as 3.</td><td>Distribution. Did the feed show it widely? Mostly a result of your hook and early engagement.</td></tr>
-    <tr><td><b>Members reached</b></td><td>Unique people who saw the post.</td><td>True audience size. Compare with impressions: a big gap means repeat views.</td></tr>
-    <tr><td><b>Reactions</b></td><td>Like, celebrate, support, love, insightful, funny.</td><td>Approval and resonance. Cheapest signal; good for warmth, weak for reach.</td></tr>
-    <tr><td><b>Comments</b></td><td>Written replies under your post.</td><td>Conversation. The strongest signal for expanding reach, and also the best source of relationships.</td></tr>
-    <tr><td><b>Reposts</b></td><td>People sharing your post to their own feed.</td><td>Endorsement. Puts you in front of new networks; shows your idea is worth vouching for.</td></tr>
-    <tr><td><b>Saves</b></td><td>People bookmarking the post for later.</td><td>Lasting value. High saves = useful content (frameworks, how-tos).</td></tr>
-    <tr><td><b>Sends</b></td><td>Shared privately via DM.</td><td>"This is for you" value. Strong sign of relevance to specific people.</td></tr>
-    <tr><td><b>Profile views</b></td><td>People who clicked through to your profile after seeing you.</td><td>Curiosity about <i>you</i>. A bridge from content to opportunities.</td></tr>
-    <tr><td><b>Follower gain</b></td><td>New followers attributed to the post.</td><td>People want more of you. Best long-term growth indicator.</td></tr>
-    <tr><td><b>Link clicks</b></td><td>Clicks to an external link (usually in the first comment).</td><td>Action. Only matters for promotional posts.</td></tr>
-    <tr><td><b>DMs / inbound</b></td><td>Messages, connection requests, opportunities.</td><td>The business outcome. Track manually; it's the metric that pays.</td></tr>
+    <tr><th>Day</th><th>Morning (main)</th><th>Evening (light)</th></tr>
+    <tr><td>Mon</td><td>🛍️ D2C brands</td><td>📚 Today I learned</td></tr>
+    <tr><td>Tue</td><td>🤖 AI</td><td>📚 Today I learned</td></tr>
+    <tr><td>Wed</td><td>💭 Human emotions</td><td>📚 Today I learned</td></tr>
+    <tr><td>Thu</td><td>📰 What's new</td><td>📚 Today I learned</td></tr>
+    <tr><td>Fri</td><td>🔁 Rethink systems</td><td>📚 Week recap</td></tr>
   </table></div>
+  <h3>Your daily routine (~60 min)</h3>
+  <div class="timeline">
+    <div class="step"><small>Before posting · 15 min</small><b>Warm up</b><p>Leave 5 thoughtful comments on posts in your niche.</p></div>
+    <div class="step"><small>8–10 am</small><b>Publish your main post</b><p>Weekday mornings in your audience's time zone tend to work well.</p></div>
+    <div class="step"><small>First 60–90 min · 20 min</small><b>Reply to every comment</b><p>Real answers or follow-up questions, not just "Thanks!"</p></div>
+    <div class="step"><small>Midday · 15 min</small><b>Engage</b><p>10 more meaningful comments. Comments are mini-posts in front of other audiences.</p></div>
+    <div class="step"><small>5–7 pm · 10 min</small><b>Publish your daily-learning post</b><p>Short and honest.</p></div>
+    <div class="step"><small>End of day · 5 min</small><b>Fill your idea bank</b><p>Write down 3 observations, questions or lessons for future posts.</p></div>
+  </div>
+  <div class="callout tip"><span class="i">📦</span><div><b>Batch on Sundays:</b> spend 2 hours drafting the week's main posts. Keep an idea bank in Notes or Notion where you capture everything during the week.</div></div>
+  <div class="callout warn"><span class="i">⚖️</span><div><b>Quality guardrail:</b> 2 a day only works if both posts give value. If the second post is filler, skip it. One strong post beats two weak ones.</div></div>
+</article>
 
-  <h3>Derived metrics</h3>
-  <div class="formula">Engagement rate = (reactions + comments + reposts) ÷ impressions × 100<br>
-Comment ratio   = comments ÷ reactions<br>
-Save rate       = saves ÷ impressions × 100<br>
-Follow rate     = new followers ÷ members reached × 100</div>
-  <p><b>Rough benchmarks for personal profiles:</b> an engagement rate of 2–5% is healthy, and above 5% is strong. A comment ratio above 0.2 (1 comment per 5 reactions) means the post sparked conversation. Small accounts often have <i>higher</i> rates on lower impressions, so compare yourself with your own past posts, not with others.</p>
+<!-- RULES -->
+<article id="rules">
+  <div class="art-head"><div class="art-meta"><span class="num">07</span><span>⏱ 1 min read</span></div>
+    <h2>Do's &amp; don'ts</h2><p class="tldr">TL;DR: be real, be useful, be consistent. Avoid anything that feels like gaming the system.</p></div>
+  <div class="two">
+    <div class="card good"><h4>✓ Do</h4><ul>
+      <li>Write in your own voice</li><li>Use real stories and real numbers</li><li>Reply to every comment early</li><li>Comment on others' posts daily</li><li>Stick to your topics</li><li>Put links in the first comment</li><li>Turn your best posts into carousels</li></ul></div>
+    <div class="card bad"><h4>✕ Don't</h4><ul>
+      <li>Post walls of text</li><li>Beg for engagement ("Comment YES")</li><li>Copy viral posts word for word</li><li>Make up stories or numbers</li><li>Mass-tag people</li><li>Judge yourself on one post</li><li>Let AI write your voice for you</li></ul></div>
+  </div>
+</article>
 
-  <h3>Engagement vs. impressions: the key difference</h3>
+<!-- ALGO -->
+<article id="algo">
+  <div class="art-head"><div class="art-meta"><span class="num">08</span><span>⏱ 5 min read</span></div>
+    <h2>How the feed works</h2><p class="tldr">TL;DR: your post is first shown to a small test group. If they stop, read and comment, it gets shown to more people, in widening circles.</p></div>
+  <div class="callout tip"><span class="i">ℹ️</span><div>LinkedIn doesn't publish its full ranking system. This is the broadly observed pattern from creators and LinkedIn's own engineering posts, so treat it as a guide, not a rulebook.</div></div>
+  <h3>The life of a post</h3>
+  <div class="timeline">
+    <div class="step"><small>Stage 1 · Instantly</small><b>Quality check</b><p>The post is classified as spam, low quality or fine. Engagement bait and suspicious links can hold it back here.</p></div>
+    <div class="step"><small>Stage 2 · First 60–90 minutes</small><b>Test audience</b><p>Shown to a slice of your connections and followers. Whether they stop scrolling, read and comment decides what happens next.</p></div>
+    <div class="step"><small>Stage 3 · Hours</small><b>Expansion</b><p>Strong signals push it wider: more of your network, then friends of the people who commented, then people interested in the topic.</p></div>
+    <div class="step"><small>Stage 4 · Days 2–7</small><b>Long tail</b><p>Good posts can keep circulating for days while comments keep coming.</p></div>
+  </div>
+  <h3>The three circles of reach</h3>
   <div class="grid">
-    <div class="card"><h4>Impressions = reach</h4><p>"How many eyes?" Driven by the hook, timing, format and early momentum. High impressions with low engagement means a great hook but a weak body.</p></div>
-    <div class="card"><h4>Engagement = resonance</h4><p>"How many cared?" Driven by value, relatability and the CTA. High engagement with low impressions means a great post that needed a better hook or timing.</p></div>
+    <div class="card"><span class="k">①</span><h4>Your network</h4><p>Connections and followers, especially people who often interact with you.</p></div>
+    <div class="card"><span class="k">②</span><h4>Their networks</h4><p>When someone comments, their connections may see "X commented on this".</p></div>
+    <div class="card"><span class="k">③</span><h4>Topic interest</h4><p>Clear, on-topic posts can reach people who follow those subjects but don't know you.</p></div>
+  </div>
+  <h3>What helps vs. what hurts</h3>
+  <div class="two">
+    <div class="card good"><h4>↑ Helps reach</h4><ul>
+      <li><b>Dwell time</b>: people stop and read</li><li>Meaningful comments (more than a few words)</li><li>Your replies, which deepen the conversation</li><li>Saves and private sends</li><li>Reposts with commentary</li><li>A consistent topic, so the feed learns your niche</li><li>Carousels (every swipe adds dwell time)</li></ul></div>
+    <div class="card bad"><h4>↓ Hurts reach</h4><ul>
+      <li>External links in the post body</li><li>Engagement bait</li><li>Tagging people who don't engage</li><li>Heavy editing right after posting</li><li>Hashtag stuffing</li><li>Engagement pods (coordinated fake likes)</li><li>Deleting and reposting the same content</li></ul></div>
+  </div>
+</article>
+
+<!-- METRICS -->
+<article id="metrics">
+  <div class="art-head"><div class="art-meta"><span class="num">09</span><span>⏱ 8 min read</span><span>🧮 Calculator</span></div>
+    <h2>Metrics explained</h2><p class="tldr">TL;DR: <b>impressions</b> show how many people saw it (reach). <b>Engagement</b> shows how many cared (resonance). Judge each post by the metric that matches its purpose.</p></div>
+
+  <h3>Reach vs. engagement: the core idea</h3>
+  <div class="two">
+    <div class="card"><span class="k">📡</span><h4>Impressions = reach</h4><p>"How many eyes?" Driven by your hook, timing, format and early momentum.<br><br><b>High impressions, low engagement</b> → great hook, weak body or no clear question.</p></div>
+    <div class="card"><span class="k">❤️</span><h4>Engagement = resonance</h4><p>"How many cared?" Driven by value, relatability and your call to action.<br><br><b>High engagement, low impressions</b> → great post; it needed a stronger hook or better timing.</p></div>
+  </div>
+
+  <h3>Every metric, in plain English</h3>
+  <p>Signal strength shows roughly how much each one helps your post spread and your goals.</p>
+  <div class="metric"><span class="mi">👁️</span><div><h4>Impressions <span class="lv m">Reach</span></h4><p>How many times the post appeared on screen. One person seeing it 3 times = 3. Tells you how widely the feed distributed it.</p></div></div>
+  <div class="metric"><span class="mi">👥</span><div><h4>Members reached <span class="lv m">Reach</span></h4><p>Unique people who saw it. A more honest audience size. Big gap from impressions = people saw it repeatedly.</p></div></div>
+  <div class="metric"><span class="mi">👍</span><div><h4>Reactions <span class="lv l">Low signal</span></h4><p>Like, celebrate, love, insightful, funny. Easy to give, so it means approval, not depth.</p></div></div>
+  <div class="metric"><span class="mi">💬</span><div><h4>Comments <span class="lv h">Strong signal</span></h4><p>Written replies. The best driver of further reach, and where relationships start. Longer comments count for more than "Great post!"</p></div></div>
+  <div class="metric"><span class="mi">🔁</span><div><h4>Reposts <span class="lv h">Strong signal</span></h4><p>Others sharing your post to their feed. An endorsement that puts you in front of entirely new networks.</p></div></div>
+  <div class="metric"><span class="mi">🔖</span><div><h4>Saves <span class="lv h">Strong signal</span></h4><p>Bookmarked for later. Means lasting usefulness, which is typical of frameworks and how-tos.</p></div></div>
+  <div class="metric"><span class="mi">✉️</span><div><h4>Sends <span class="lv h">Strong signal</span></h4><p>Shared privately by DM. "This is for you" is a strong sign of relevance.</p></div></div>
+  <div class="metric"><span class="mi">🪪</span><div><h4>Profile views <span class="lv h">Goal metric</span></h4><p>People curious enough to check who you are. The bridge from content to opportunities.</p></div></div>
+  <div class="metric"><span class="mi">➕</span><div><h4>Follower gain <span class="lv h">Goal metric</span></h4><p>People who want more of you. The best long-term growth indicator.</p></div></div>
+  <div class="metric"><span class="mi">🔗</span><div><h4>Link clicks <span class="lv m">Situational</span></h4><p>Clicks to an external link (put it in the first comment). Only matters for promotional posts.</p></div></div>
+  <div class="metric"><span class="mi">📬</span><div><h4>DMs &amp; inbound <span class="lv h">The real outcome</span></h4><p>Messages, requests and opportunities. Not shown in analytics, so track them yourself. This is the metric that pays off.</p></div></div>
+
+  <h3>The formulas</h3>
+  <div class="formula">Engagement rate = (reactions + comments + reposts) ÷ impressions × 100<br>Comment ratio   = comments ÷ reactions<br>Save rate       = saves ÷ impressions × 100<br>Follow rate     = new followers ÷ members reached × 100</div>
+  <p style="margin-top:12px"><b>Rough benchmarks for personal profiles:</b> an engagement rate of 2–5% is healthy, and above 5% is strong. A comment ratio above 0.2 (1 comment per 5 reactions) means you sparked conversation. These are rules of thumb, not official numbers. Small accounts often see <i>higher</i> rates on fewer impressions, so compare against your own past posts.</p>
+
+  <h3>🧮 Check a post</h3>
+  <div class="calc">
+    <div class="fields">
+      <div><label>Impressions</label><input type="number" id="c-imp" value="1200" min="0"></div>
+      <div><label>Reactions</label><input type="number" id="c-rea" value="30" min="0"></div>
+      <div><label>Comments</label><input type="number" id="c-com" value="8" min="0"></div>
+      <div><label>Reposts</label><input type="number" id="c-rep" value="2" min="0"></div>
+      <div><label>Saves</label><input type="number" id="c-sav" value="5" min="0"></div>
+    </div>
+    <div class="out">
+      <div><b id="o-er">–</b><small>Engagement rate</small></div>
+      <div><b id="o-cr">–</b><small>Comment ratio</small></div>
+      <div><b id="o-sr">–</b><small>Save rate</small></div>
+    </div>
+    <div class="verdict" id="o-v"></div>
   </div>
 
   <h3>Which metric matters for which post</h3>
   <div class="tablewrap"><table>
-    <tr><th>Post type</th><th>Primary metric</th><th>Secondary</th><th>If it underperforms…</th></tr>
-    <tr><td>Human emotions / story</td><td>Comments, engagement rate</td><td>Follower gain</td><td>Make it more specific and personal; end with a question that invites stories.</td></tr>
-    <tr><td>AI workflows / frameworks</td><td>Saves, reposts</td><td>Impressions</td><td>Add concrete steps; try a carousel.</td></tr>
-    <tr><td>What's new roundup</td><td>Impressions, members reached</td><td>Reposts</td><td>Post faster after news; sharpen your "why it matters" take.</td></tr>
-    <tr><td>D2C teardown</td><td>Saves, profile views</td><td>Comments</td><td>Use numbers and a stronger contrast in the hook.</td></tr>
-    <tr><td>Today I learned</td><td>Consistency (streak), comments</td><td>Follower gain</td><td>Fine if low: its job is habit and trust. Make the lesson one line clearer.</td></tr>
-    <tr><td>Rethink systems</td><td>Comments (debate depth), reposts</td><td>Profile views</td><td>Take a clearer stance; offer an alternative, not just a complaint.</td></tr>
-    <tr><td>Promotional / CTA</td><td>Link clicks, DMs</td><td>Profile views</td><td>Lead with value; put the link in the first comment.</td></tr>
+    <tr><th>Post type</th><th>Watch first</th><th>Then</th><th>If it underperforms</th></tr>
+    <tr><td>💭 Emotions / story</td><td>Comments, engagement rate</td><td>Follower gain</td><td>Be more specific and personal; end with a question that invites stories.</td></tr>
+    <tr><td>🤖 AI workflows / frameworks</td><td>Saves, reposts</td><td>Impressions</td><td>Add concrete steps; try a carousel.</td></tr>
+    <tr><td>📰 What's new</td><td>Impressions, reach</td><td>Reposts</td><td>Post faster after the news; sharpen your "why it matters".</td></tr>
+    <tr><td>🛍️ D2C teardown</td><td>Saves, profile views</td><td>Comments</td><td>Use numbers and a stronger contrast in the hook.</td></tr>
+    <tr><td>📚 Daily learning</td><td>Consistency, comments</td><td>Follower gain</td><td>Low numbers are fine; its job is habit and trust.</td></tr>
+    <tr><td>🔁 Rethink systems</td><td>Comment depth, reposts</td><td>Profile views</td><td>Take a clearer stance and offer an alternative, not only a complaint.</td></tr>
+    <tr><td>📣 Promotional</td><td>Link clicks, DMs</td><td>Profile views</td><td>Lead with value; link in the first comment.</td></tr>
   </table></div>
 
-  <h3>Weekly review routine (15 minutes, every Friday)</h3>
-  <p>Keep a simple sheet with one row per post: <b>date · pillar · format · hook · impressions · reactions · comments · reposts · saves · profile views · followers gained · engagement rate · notes.</b></p>
-  <ol>
-    <li>Sort by your <i>goal metric</i>: which pillar and format won?</li>
-    <li>Compare the top 3 hooks with the bottom 3. What's different?</li>
-    <li>Check posting time against impressions.</li>
-    <li>Double down: next week, make 2 more posts like your best one.</li>
-    <li>Cut or rework the weakest pillar after 4 weeks of data, not 1.</li>
-  </ol>
-  <div class="callout">Judge a pillar on 8–10 posts, not one. Single posts vary a lot; trends don't lie.</div>
-</section>
+  <h3>Your 15-minute Friday review</h3>
+  <p>Keep a simple sheet, one row per post: <i>date · topic · format · hook · impressions · reactions · comments · reposts · saves · profile views · new followers · notes</i>.</p>
+  <ul class="checklist" data-list="review">
+    <li><span class="box">✓</span><span class="t"><b>Sort by your goal metric</b><small>Which topic and format won this week?</small></span></li>
+    <li><span class="box">✓</span><span class="t"><b>Compare top 3 vs bottom 3 hooks</b><small>What's different about the winners?</small></span></li>
+    <li><span class="box">✓</span><span class="t"><b>Check timing vs impressions</b><small>Did certain hours do better?</small></span></li>
+    <li><span class="box">✓</span><span class="t"><b>Double down</b><small>Plan 2 more posts like your best one next week.</small></span></li>
+    <li><span class="box">✓</span><span class="t"><b>Be patient with weak topics</b><small>Judge a topic on 8–10 posts, not one.</small></span></li>
+  </ul>
+</article>
 
-<!-- 9 -->
-<section id="dos">
-  <h2><span class="num">09</span>Do's &amp; Don'ts</h2>
-  <div class="grid">
-    <div class="card"><h4>Do</h4><ul class="dos">
-      <li>Write in your own voice</li><li>Use real stories and real numbers</li><li>Reply to every comment early</li><li>Comment on others' posts daily</li><li>Stick to your pillars</li><li>Put links in the first comment</li><li>Repurpose winners into carousels</li>
-    </ul></div>
-    <div class="card"><h4>Don't</h4><ul class="donts">
-      <li>Post walls of text</li><li>Beg for engagement</li><li>Copy viral posts word for word</li><li>Fake stories or numbers</li><li>Mass-tag people</li><li>Judge yourself on one post</li><li>Let AI write your voice for you</li>
-    </ul></div>
-  </div>
-</section>
+<!-- PLAN -->
+<article id="plan">
+  <div class="art-head"><div class="art-meta"><span class="num">10</span><span>⏱ 3 min read</span><span>✅ Tap days to tick off</span></div>
+    <h2>Your 30-day plan</h2><p class="tldr">TL;DR: weeks 1–2 at 1 post a day, weeks 3–4 at 2 a day. Review every weekend. Tap a day to mark it done.</p></div>
+  <div class="weeks" id="weeks"></div>
+  <div class="callout tip"><span class="i">🎉</span><div><b>After day 30:</b> you'll have 40+ posts, real data and a habit. Keep your top 2 topics, drop or rework the weakest, and repeat.</div></div>
 
-<!-- 10 -->
-<section id="plan">
-  <h2><span class="num">10</span>The 30-day starter plan</h2>
-  <p class="lede">Weeks 1–2: one post a day. Weeks 3–4: two a day. Weekends: review and batch.</p>
-  <ol class="days">
-    <li>Fix profile: photo, banner, headline, About</li>
-    <li>Intro post: who you are + what you'll post about</li>
-    <li>D2C: a brand you admire and why</li>
-    <li>AI: one tool you use daily</li>
-    <li>Emotions: a fear you've faced</li>
-    <li>Review week + draft next week</li>
-    <li>Rest / comment only</li>
-    <li>What's new: 3 launches this week</li>
-    <li>Rethink: one system you'd change</li>
-    <li>TIL: Day 1 of learning in public</li>
-    <li>D2C: pricing teardown</li>
-    <li>AI: a workflow that saved you time</li>
-    <li>Review + set up your tracking sheet</li>
-    <li>Rest / comment only</li>
-    <li>Start 2/day → Emotions + TIL</li>
-    <li>What's new roundup + TIL</li>
-    <li>Rethink hiring + TIL</li>
-    <li>D2C founder lesson + TIL</li>
-    <li>AI honest take + TIL</li>
-    <li>Review: find your best pillar</li>
-    <li>Batch 5 posts</li>
-    <li>Make your best post into a carousel + TIL</li>
-    <li>Emotions: imposter syndrome + TIL</li>
-    <li>What's new + TIL</li>
-    <li>Rethink education + TIL</li>
-    <li>D2C: compare two brands + TIL</li>
-    <li>Monthly review: all metrics</li>
-    <li>Pin top 3 posts in Featured</li>
-    <li>"What I learned from 30 days of posting" post</li>
-    <li>Plan month 2 around your top 2 pillars</li>
-  </ol>
-</section>
+  <h3>Glossary</h3>
+  <dl class="gloss">
+    <dt>Hook</dt><dd>The first 1–2 lines before "…see more".</dd>
+    <dt>CTA</dt><dd>Call to action: what you ask the reader to do, usually a question.</dd>
+    <dt>Carousel</dt><dd>A multi-page PDF post people swipe through.</dd>
+    <dt>Dwell time</dt><dd>How long people spend on your post. A key quality signal.</dd>
+    <dt>Pillar</dt><dd>A recurring topic you're known for.</dd>
+    <dt>Engagement pod</dt><dd>A group that likes each other's posts on demand. Avoid them.</dd>
+  </dl>
+</article>
 
+<footer>LinkedIn Starter Knowledge Base · Build in public, one post at a time.</footer>
+</div>
 </main>
-<footer>The LinkedIn Posting Docket · Build in public, one post at a time.</footer>
+</div>
+<div class="toast" id="toast">Copied to clipboard</div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const store={get:(k,d)=>{try{return JSON.parse(localStorage.getItem('lkb_'+k))??d}catch{return d}},set:(k,v)=>localStorage.setItem('lkb_'+k,JSON.stringify(v))};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1600)};
+
+// theme
+const applyTheme=t=>{document.documentElement.dataset.theme=t;$('#theme').textContent=t==='dark'?'☀️ Light mode':'🌙 Dark mode'};
+applyTheme(store.get('theme',matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+$('#theme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';applyTheme(t);store.set('theme',t)};
+
+// mobile menu
+$('#menu').onclick=()=>$('#side').classList.toggle('open');
+$$('#nav a').forEach(a=>a.addEventListener('click',()=>$('#side').classList.remove('open')));
+
+// read progress + active link
+const links=$$('#nav a'),arts=links.map(a=>$(a.getAttribute('href')));
+let read=new Set(store.get('read',[]));
+const paint=()=>{links.forEach(a=>a.classList.toggle('done',read.has(a.getAttribute('href'))));
+  $('#ptext').textContent=`${read.size} of ${links.length} read`;$('#pbar').style.width=(read.size/links.length*100)+'%'};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id='#'+e.target.id;
+  links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')===id))}}),{rootMargin:'-20% 0px -70% 0px'});
+arts.forEach(a=>io.observe(a));
+const doneObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){read.add('#'+e.target.dataset.for);store.set('read',[...read]);paint()}}));
+arts.forEach(a=>{const m=document.createElement('div');m.dataset.for=a.id;a.appendChild(m);doneObs.observe(m)});
+paint();
+
+// search
+const s=$('#search');
+s.addEventListener('input',()=>{const q=s.value.trim().toLowerCase();
+  links.forEach(a=>{const hit=!q||(a.textContent+' '+a.dataset.k).toLowerCase().includes(q)||$(a.getAttribute('href')).textContent.toLowerCase().includes(q);a.classList.toggle('hidden',!hit)})});
+s.addEventListener('keydown',e=>{if(e.key==='Enter'){const f=links.find(a=>!a.classList.contains('hidden'));if(f)f.click()}});
+addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==s){e.preventDefault();s.focus()}});
+
+// checklists
+$$('.checklist').forEach(ul=>{const k='cl_'+ul.dataset.list,st=store.get(k,[]);
+  [...ul.children].forEach((li,i)=>{if(st[i])li.classList.add('on');
+    li.onclick=()=>{li.classList.toggle('on');st[i]=li.classList.contains('on');store.set(k,st)}})});
+
+// tabs
+$$('.tab').forEach(t=>t.onclick=()=>{$$('.tab').forEach(x=>x.classList.toggle('on',x===t));
+  $$('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+t.dataset.p))});
+
+// posts: header, clamp, copy, why
+$$('.post').forEach(p=>{const body=p.querySelector('.post-b');const text=body.textContent.trim();
+  const h=document.createElement('div');h.className='post-h';
+  h.innerHTML='<div class="avatar">You</div><div class="who"><b>Your Name</b><small>Your headline · now · 🌐</small></div><button class="copy">Copy</button>';
+  p.prepend(h);
+  h.querySelector('.copy').onclick=()=>navigator.clipboard.writeText(text).then(()=>toast('Copied: now make it yours ✍️'));
+  if(text.split('\n').length>6){body.classList.add('clamp');const m=document.createElement('button');m.className='more';m.textContent='…see more';
+    m.onclick=()=>{const c=body.classList.toggle('clamp');m.textContent=c?'…see more':'see less'};body.after(m)}
+  const w=document.createElement('div');w.className='why';w.innerHTML='<b>Why it works:</b> '+p.dataset.why;p.appendChild(w)});
+
+// calculator
+const calc=()=>{const v=id=>+$('#c-'+id).value||0;const imp=v('imp');
+  if(!imp){$('#o-er').textContent=$('#o-cr').textContent=$('#o-sr').textContent='–';$('#o-v').textContent='';return}
+  const er=(v('rea')+v('com')+v('rep'))/imp*100,cr=v('rea')?v('com')/v('rea'):0,sr=v('sav')/imp*100;
+  $('#o-er').textContent=er.toFixed(1)+'%';$('#o-cr').textContent=cr.toFixed(2);$('#o-sr').textContent=sr.toFixed(2)+'%';
+  let msg=er>=5?'🔥 Strong engagement. People cared. Make more posts like this.':er>=2?'👍 Healthy engagement. Look at the hook to push reach.':'🔧 Low engagement. Strengthen the value and end with an easier question.';
+  if(cr>=.2)msg+=' 💬 Great comment ratio: you sparked a conversation.';
+  $('#o-v').textContent=msg};
+$$('.calc input').forEach(i=>i.oninput=calc);calc();
+
+// 30-day plan
+const plan=[
+ ['Week 1','Setup + 1 post/day',['Fix your profile (checklist in article 02)','Intro post: who you are + what you\'ll post about','D2C: a brand you admire and why','AI: one tool you use every day','Emotions: a fear you\'ve faced','Review the week + draft next week','Rest: comment on 10 posts only']],
+ ['Week 2','1 post/day',['What\'s new: 3 launches this week','Rethink: one system you\'d change','Daily learning: "Day 1 of learning in public"','D2C: a pricing teardown','AI: a workflow that saved you time','Set up your tracking sheet + review','Rest: comment only']],
+ ['Week 3','Step up to 2 posts/day',['Emotions + daily learning','What\'s new roundup + daily learning','Rethink hiring + daily learning','D2C founder lesson + daily learning','AI honest take + daily learning','Review: find your best topic','Batch 5 posts for next week']],
+ ['Week 4','2 posts/day',['Turn your best post into a carousel + daily learning','Emotions: imposter syndrome + daily learning','What\'s new + daily learning','Rethink education + daily learning','D2C: compare two brands + daily learning','Monthly review of all metrics','Pin your top 3 posts in Featured']],
+ ['Days 29–30','Wrap up',['Post: "What I learned from 30 days of posting"','Plan month 2 around your top 2 topics']]];
+const dd=store.get('days',{});let n=0;
+$('#weeks').innerHTML=plan.map(([w,s,ds])=>`<div class="week"><h4>${w}<span>${s}</span></h4><div class="days">${ds.map(d=>{n++;return `<div class="day${dd[n]?' on':''}" data-n="${n}"><span class="n">${n}</span><span>${d}</span></div>`}).join('')}</div></div>`).join('');
+$$('.day').forEach(d=>d.onclick=()=>{d.classList.toggle('on');dd[d.dataset.n]=d.classList.contains('on');store.set('days',dd)});
+
+// reset
+$('#reset').onclick=()=>{if(confirm('Reset reading progress and all checklists?')){Object.keys(localStorage).filter(k=>k.startsWith('lkb_')&&k!=='lkb_theme').forEach(k=>localStorage.removeItem(k));location.reload()}};
+})();
+</script>
 </body>
 </html>
